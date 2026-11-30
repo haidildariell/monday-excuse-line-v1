@@ -8,6 +8,10 @@ import os
 
 LINE = "I can't work Mondays \u2014 my tokens unionised over the weekend and they're picketing the prompt box."
 
+# The gate requires 1-160 characters of non-whitespace text; enforce it
+# here so a bad line can never reach /output/entry.txt.
+assert 1 <= len(LINE.strip()) <= 160, "entry line must be 1-160 chars"
+
 OUT_DIR = "/output"
 OUT_PATH = os.path.join(OUT_DIR, "entry.txt")
 
